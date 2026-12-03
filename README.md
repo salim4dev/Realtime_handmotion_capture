@@ -75,11 +75,10 @@ The hand model used during development is not included. Any rigged hand works, o
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/AI-Hand-Motion-Capture.git
+git clone https://github.com/salim4dev/Realtime_handmotion_capture/tree/main
 cd AI-Hand-Motion-Capture
 ```
 
-Replace `YOUR_USERNAME` with your GitHub username.
 
 ### 2. Create a virtual environment
 
@@ -115,63 +114,6 @@ Download the **Hand Landmarker** model from the official [MediaPipe Hand Landmar
 models/hand_landmarker.task
 ```
 
-## Usage: Offline Mode (video file)
-
-### 1. Add an input video
-
-Place a video of a hand at:
-
-```
-videos/input/input_hand.mp4
-```
-
-(or change `VIDEO_PATH` at the top of `scripts/detect_hand.py`).
-
-For best results: the whole hand visible, 30 to 50 cm from the camera, good lighting, a plain background and slow, clear movements.
-
-### 2. Run the detection
-
-```bash
-python scripts/detect_hand.py
-```
-
-### 3. Generated outputs
-
-| File | Description |
-|---|---|
-| `outputs/hand_data.json` | 3D hand landmarks for each frame where a hand was detected |
-| `outputs/video_hand.mp4` | Input video with the detected hand drawn on it |
-
-```json
-[
-  {
-    "frame": 0,
-    "timestamp_ms": 0,
-    "handedness": "Right",
-    "landmarks": [
-      { "id": 0, "x": 0.0074, "y": 0.0971, "z": -0.0138 }
-    ]
-  }
-]
-```
-
-### 4. Animate the hand in Blender
-
-1. Open your `.blend` file containing the rigged hand.
-2. In the **Scripting** tab, open `scripts/blender_hand_retarget.py`.
-3. Set the parameters at the top of the script:
-
-| Parameter | Description |
-|---|---|
-| `JSON_PATH` | Path to `outputs/hand_data.json` |
-| `ARM_NAME` | Name of the hand armature |
-| `FPS` | Frame rate of the Blender scene (30) |
-| `MAX_FRAMES` | Number of entries to process (`None` = all, e.g. `100` to test) |
-| `SMOOTH` | Smoothing window on the landmarks (0 = none) |
-| `MIRROR` | Set to `True` if the fingers bend toward the back of the hand |
-| `FINGERS` | Bone names of each finger |
-
-4. Run the script, then press `Space` to play the animation.
 
 ## Usage: Real-Time Mode (experimental)
 
